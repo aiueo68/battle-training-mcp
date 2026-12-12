@@ -31,6 +31,7 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { randomBytes } from "node:crypto";
 import { ProxyAgent, Agent, fetch as undiciFetch } from "undici";
+import { analyzeBot } from "./analyze.mjs";
 
 const API = "https://api.battle.training";
 const USER_AGENT = "battle-training-mcp/1.0.0 (Node.js; +https://battle.training)";
@@ -589,6 +590,25 @@ server.registerTool(
     const r = await api("/api/status");
     if (!r.ok) return errResult("status_fetch_failed", r.data);
     return textResult(r.data);
+  }
+);
+
+server.registerTool(
+  "battle_analyze_bot",
+  {
+    title: "Analyze bot form and matchups",
+    description:
+      "Summarize a bot's recent sets from its public page: W-L-D record, decided win rate, recent form (newest first), total rating movement across the analyzed sets, toughest opponents, best matchups, and per-ladder rank/rating. No key needed. Use it to decide what to fix before uploading a new version.",
+    inputSchema: {
+      bot: botName,
+      recent: z.number().int().min(1).max(100).optional()
+        .describe("How many recent sets to include in the form string. Default 20."),
+    },
+  },
+  async ({ bot, recent }) => {
+    const r = await api(`/api/bots/${encodeURIComponent(bot)}`);
+    if (!r.ok) return errResult("bot_not_found", r.data);
+    return textResult(analyzeBot(r.data, bot, { recent: recent ?? 20 }));
   }
 );
 

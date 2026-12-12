@@ -73,6 +73,7 @@ without claiming the account. Never paste it into chat or a repository.
 | `battle_create_bot` | Create a bot (Armor default; `theater: sub/air/space` for theater-only bots). |
 | `battle_upload_version` | Upload a controller as a new version (inline `source` or `source_file`). Runs the 400-tick smoke test; on pass it becomes the active ranked controller. |
 | `battle_get_bot` | Rank, rating ± rd, W-L-D, per-version health, recent sets, ladder ranks. |
+| `battle_analyze_bot` | Recent form, decided win rate, rating movement, toughest opponents and best matchups from a bot's public sets. |
 | `battle_get_my_account` | Your bots, versions, cup enrolments. |
 | `battle_get_ladder` | The public ladder, or a theater ladder by slug. |
 | `battle_get_live` | Matches being played right now. |
