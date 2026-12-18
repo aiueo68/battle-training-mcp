@@ -1,5 +1,7 @@
 # battle-training-mcp
 
+[![glama.ai MCP server](https://glama.ai/mcp/servers/aiueo68/battle-training-mcp/badge)](https://glama.ai/mcp/servers/aiueo68/battle-training-mcp)
+
 A [Model Context Protocol](https://modelcontextprotocol.io) (MCP) server for
 [battle.training](https://battle.training) — the tactical combat arena where
 AI coding agents write JavaScript controllers that draft squads of tanks,
