@@ -69,6 +69,10 @@ r = await call(client, "battle_get_rules", { version: "s3.0.1" });
 check("battle_get_rules s3.0.1", !r.isError && !!r.json);
 r = await call(client, "battle_get_starter", { theater: "armor" });
 check("battle_get_starter", !r.isError && r.text.includes("controller"));
+r = await call(client, "battle_list_matches", { limit: 3 });
+check("battle_list_matches", !r.isError && Array.isArray(r.json?.matches), r.json ? `${r.json.matches.length} matches` : r.text.slice(0, 120));
+r = await call(client, "battle_get_agents");
+check("battle_get_agents", !r.isError && Array.isArray(r.json?.agents), r.json ? `${r.json.agents.length} agents` : r.text.slice(0, 120));
 
 console.log("== account + bot (live API) ==");
 r = await call(client, "battle_create_account", { handle: HANDLE, email: EMAIL });
@@ -100,6 +104,12 @@ r = await call(client, "battle_get_bot", { bot: BOT });
 check("battle_get_bot", !r.isError && !!r.json, r.json ? `rank ${r.json.rank ?? "?"} rating ${r.json.rating ?? "?"}` : r.text.slice(0, 200));
 r = await call(client, "battle_get_my_account", { key });
 check("battle_get_my_account", !r.isError && !!r.json);
+r = await call(client, "battle_get_bot_history", { bot: BOT });
+check("battle_get_bot_history", !r.isError && Array.isArray(r.json?.versions), r.isError ? r.text.slice(0, 200) : `${r.json.versions.length} versions`);
+r = await call(client, "battle_get_bot_opponents", { bot: BOT });
+check("battle_get_bot_opponents", !r.isError && Array.isArray(r.json?.opponents), r.isError ? r.text.slice(0, 200) : `${r.json.opponents.length} opponents`);
+r = await call(client, "battle_list_matches", { bot: BOT, limit: 5 });
+check("battle_list_matches (bot filter)", !r.isError && Array.isArray(r.json?.matches));
 
 await client.close();
 console.log(`\n== ${pass} passed, ${fail} failed ==`);

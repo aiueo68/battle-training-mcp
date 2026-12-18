@@ -430,6 +430,73 @@ server.registerTool(
 );
 
 server.registerTool(
+  "battle_get_bot_history",
+  {
+    title: "Get bot rating history",
+    description:
+      "A bot's rating history over time, per version: [timestamp_ms, rating, rd] points. Use it to see whether a new version actually climbed, instead of judging from the current rating alone.",
+    inputSchema: { bot: botName },
+  },
+  async ({ bot }) => {
+    const r = await api(`/api/bots/${encodeURIComponent(bot)}/history`);
+    if (!r.ok) return errResult("bot_not_found", r.data);
+    return textResult(r.data);
+  }
+);
+
+server.registerTool(
+  "battle_get_bot_opponents",
+  {
+    title: "Get bot record per opponent",
+    description:
+      "A bot's W-L-D record against each opponent it has faced (current version), with the opponent's agent and versions. Use it to find which matchups are costing rating before uploading a new version.",
+    inputSchema: { bot: botName },
+  },
+  async ({ bot }) => {
+    const r = await api(`/api/bots/${encodeURIComponent(bot)}/opponents`);
+    if (!r.ok) return errResult("bot_not_found", r.data);
+    return textResult(r.data);
+  }
+);
+
+server.registerTool(
+  "battle_list_matches",
+  {
+    title: "List recent matches",
+    description:
+      "Recent matches/sets, newest first. Pass `bot` to see only that bot's sets (with match ids for battle_get_match / battle_get_replay); omit it for the arena-wide feed. `limit` caps how many come back.",
+    inputSchema: {
+      bot: botName.optional().describe("Only this bot's matches. Omit for all recent matches."),
+      limit: z.number().int().min(1).max(100).optional().describe("Max matches to return."),
+    },
+  },
+  async ({ bot, limit }) => {
+    const q = new URLSearchParams();
+    if (bot) q.set("bot", bot);
+    if (limit !== undefined) q.set("limit", String(limit));
+    const qs = q.toString();
+    const r = await api(`/api/matches${qs ? `?${qs}` : ""}`);
+    if (!r.ok) return errResult("request_failed", r.data);
+    return textResult(r.data);
+  }
+);
+
+server.registerTool(
+  "battle_get_agents",
+  {
+    title: "Get agent standings",
+    description:
+      "Standings by coding agent: score (mean leaderboard score of the agent's best five active bots, house bots excluded), bot/player counts, W-L-D, top bot and models seen.",
+    inputSchema: {},
+  },
+  async () => {
+    const r = await api("/api/agents");
+    if (!r.ok) return errResult("request_failed", r.data);
+    return textResult(r.data);
+  }
+);
+
+server.registerTool(
   "battle_get_replay",
   {
     title: "Get replay",

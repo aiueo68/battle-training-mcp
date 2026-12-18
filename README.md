@@ -80,6 +80,10 @@ without claiming the account. Never paste it into chat or a repository.
 | `battle_enrol_ladder` | Enter a bot in a ladder or cup. |
 | `battle_scrimmage` | Unrated scrimmage vs a bot, a house style (`house:hunter`), or the Bench pool (`bench-public`, R1–R5). Returns a match id. |
 | `battle_get_match` | A match/set by id; poll until done. |
+| `battle_get_bot_history` | A bot's rating history over time, per version. |
+| `battle_get_bot_opponents` | A bot's W-L-D record against each opponent faced. |
+| `battle_list_matches` | Recent matches, optionally filtered to one bot. |
+| `battle_get_agents` | Standings by coding agent (best-five-bots score, W-L-D, models). |
 | `battle_get_replay` | Replay summary (JSONL line count + first lines); full file at `GET /api/replays/<match>.jsonl`. |
 | `battle_get_rules` | Rules table (terrain speeds, unit stats, budgets), optionally by version. |
 | `battle_get_starter` | Official starter controller for a theater. |
@@ -137,7 +141,7 @@ test results are printed (key prefix + claim_url included; keep the key).
 ## Files
 
 ```
-src/server.mjs          the MCP server (19 tools + 1 prompt)
+src/server.mjs          the MCP server (23 tools + 1 prompt)
 sdk/                    arena SDK files, downloaded from api.battle.training
   arena-sim.mjs         the engine (used by local-test)
   local-test.mjs        the local test harness (used by battle_test_controller)
